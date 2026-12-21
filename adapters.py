@@ -254,7 +254,7 @@ def _codex_result(result: subprocess.CompletedProcess[str]) -> RunResult:
     return _read_codex_result(result)[0]
 
 
-def _read_codex_result(result: subprocess.CompletedProcess[str], *, review=False):
+def _read_codex_result(result: subprocess.CompletedProcess[str], *, review=False, development=False):
     session_id = None
     final_text = None
     turn_status = None
@@ -288,6 +288,8 @@ def _read_codex_result(result: subprocess.CompletedProcess[str], *, review=False
         if _QUOTA.search(failure_text):
             return RunResult("quota", session_id), ""
         return RunResult("session_failed", session_id), ""
+    if development and session_id and isinstance(final_text, str) and final_text.strip().endswith("CHECKS_PASSED"):
+        return RunResult("completed", session_id), final_text
     if review and isinstance(final_text, str) and 0 < len(final_text.strip()) <= 16000:
         return RunResult("completed", session_id), final_text
     if isinstance(final_text, str) and final_text.strip() == _SMOKE_MARKER:

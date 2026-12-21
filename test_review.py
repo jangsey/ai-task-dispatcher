@@ -20,7 +20,7 @@ from test_dispatcher import MemoryReader, OWNER_ID
 REPO = "owner/workspace"
 WATCH = Watch(REPO, 9, frozenset({OWNER_ID}), True, "workspace")
 KEY = (*WATCH.key, "review-one")
-SESSION = "01a297db-1400-7d42-92d9-e20ae8288a81"
+SESSION = "11111111-2222-3333-4444-555555555555"
 
 
 def review_comment(app=CONNECTOR, *, project="workspace", action="review", created=None):

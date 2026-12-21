@@ -1,6 +1,6 @@
 # GitHub 任务接取器
 
-这是手动启动的任务接取 CLI。默认只扫描已指定的 Issue。实质执行须显式启用，并满足评论版本审批或限时只读审阅授权。
+本文介绍兼容的 V0.1–V0.4 流程。V0.5 通用开发、返工和面板见 [连续监听指南](CONTINUOUS.md)。默认只扫描已指定的 Issue。实质执行须显式启用，并满足评论版本审批或限时只读审阅授权。
 
 ## 环境和身份
 
@@ -24,7 +24,7 @@ python -B intake.py --config $cfg --state-dir $state status
 
 1. `once` 扫描一轮，`watch` 在前台持续轮询，Ctrl+C 退出。首次成功读取时建立历史基线，旧评论及其后续编辑不会成为新候选。任何已配置 Issue 读取失败时停止本轮派发，前台模式会退避。
 2. 查看 `status` 的来源链接、评论 ID、完整 SHA-256 指纹及状态。用户实际阅读后，通过同样的全局参数运行 `approve OWNER/REPO ISSUE TASK COMMENT_ID DIGEST`，批准必须和当前评论版本匹配。使用同一 GitHub 账号的 ChatGPT 与用户无法单靠作者 ID 区分。
-3. `once --execute` 或 `watch --execute` 执行已批准的无害 `smoke`，每轮最多一项。只有再加 `--post-receipts` 才会发布成功回执，并校验实际账号。 `handoff` 只进入人工交接状态，供用户在正常开发会话中处理。
+3. `once --execute` 或 `watch --execute` 执行已批准的无害 `smoke`，每轮最多一项。只有再加 `--post-receipts` 才会发布成功回执，并校验实际账号。 未配置自动开发的 `handoff` 只进入人工交接状态，供用户在正常开发会话中处理。
 4. `pause` 持久暂停，`resume` 恢复，`cancel OWNER/REPO ISSUE TASK` 撤销候选。已开始的 CLI 进程有超时边界，取消会抑制回执。另开终端调用 `stop` 可请求退出，前台也可按 Ctrl+C。重启将中断任务标为 `interrupted`，额度失败暂停队列。结果不明的回执不会自动重发。
 
 ## V0.2 自然语言审阅
@@ -70,7 +70,7 @@ python -B intake.py --config $cfg --state-dir $state status
 python -B intake.py --config $cfg --state-dir $state stop
 ```
 
-后台只由操作者显式启动，时长为 1–120 分钟。默认扫描。使用 `--execute` 执行原有低风险任务，使用 `--post-receipts` 发送回执。使用 `pause` 或 `resume` 控制派发，使用 `stop` 请求退出。到期不再领取新任务。在途任务和网络调用仍受原有超时限制。SQLite 保留队列和日志状态，重启会记录中断并去重，日志位于状态目录。后台不会随系统启动或自动拉起。
+后台只由操作者显式启动，省略 --minutes 时持续运行，也可指定 1–120 分钟。默认扫描。使用 `--execute` 执行原有低风险任务，使用 `--post-receipts` 发送回执。使用 `pause` 或 `resume` 控制派发，使用 `stop` 请求退出。到期不再领取新任务。在途任务和网络调用仍受原有超时限制。SQLite 保留队列和日志状态，重启会记录中断并去重，日志位于状态目录。后台不会随系统启动或自动拉起。
 
 ## V0.3 开发交接与草稿 PR
 

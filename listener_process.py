@@ -1,4 +1,4 @@
-"""Explicit, time-limited Windows worker startup."""
+"""Explicit, manually controlled Windows worker startup."""
 
 import os
 from pathlib import Path
@@ -43,8 +43,10 @@ def start(args, directory: Path, script: Path, *, timeout=10) -> tuple[int, dict
     ready = launch_path(directory, token)
     log = directory / f"listener-{token}.log"
     command = [sys.executable, "-B", str(script.resolve()), "--config", str(args.config.resolve()),
-               "--state-dir", str(directory), "watch", "--minutes", str(args.minutes),
+               "--state-dir", str(directory), "watch",
                "--startup-token", token]
+    if args.minutes is not None:
+        command.extend(['--minutes', str(args.minutes)])
     if args.execute:
         command.append("--execute")
     if getattr(args, "run_docs", False):

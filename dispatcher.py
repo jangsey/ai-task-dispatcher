@@ -49,6 +49,8 @@ class Watch:
     project: str | None = None
     snapshot: tuple[Path, ...] = ()
     root: Path | None = None
+    development_base: str | None = None
+    checks: tuple[str, ...] = ()
 
     @property
     def key(self) -> tuple[str, int]:
@@ -80,7 +82,7 @@ class Config:
         watches = []
         for row in rows:
             if not isinstance(row, dict) or not {"repo", "issue", "author_ids"} <= set(row) or set(row) - {
-                "repo", "issue", "author_ids", "allow_connector", "project", "root", "snapshot"
+                "repo", "issue", "author_ids", "allow_connector", "project", "root", "snapshot", "development_base", "checks"
             }:
                 raise ValueError("invalid watch fields")
             repo, issue, authors = row["repo"], row["issue"], row["author_ids"]
@@ -101,8 +103,14 @@ class Config:
                     or not 1 <= len(files) <= 12
                     or any(not isinstance(f, str) or not safe_snapshot_path(f) for f in files)):
                     raise ValueError("invalid project snapshot route")
+            base, checks = row.get("development_base"), row.get("checks", [])
+            if base is not None and (not connector or not root or repo.split("/")[0] in {".", ".."} or not isinstance(base, str)
+                    or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9/_-]*", base) or not checks):
+                raise ValueError("development requires a project, connector, base and local checks")
+            if not isinstance(checks, list) or any(not isinstance(x, str) or not x for x in checks):
+                raise ValueError("checks must be a command argument list")
             watches.append(Watch(repo.lower(), issue, frozenset(authors), connector, project,
-                                 tuple(Path(f) for f in files or []), Path(root) if root else None))
+                                 tuple(Path(f) for f in files or []), Path(root) if root else None, base, tuple(checks)))
         if len({w.key for w in watches}) != len(watches):
             raise ValueError("duplicate watched issue")
         codex = raw.get("codex", "codex")
@@ -162,6 +170,12 @@ def parse(comment: dict, watch: Watch) -> dict | None:
     if not trusted(comment, watch):
         return None
     body = comment["body"]
+    if watch.development_base and from_connector(comment) and len(body) <= 4096:
+        command = re.fullmatch(r"/develop ([a-z0-9][a-z0-9-]{0,63})\s+(.{1,2990})", body, re.S)
+        if command and command[2].strip():
+            return {"event": "request", "repo": watch.repo, "issue": watch.issue,
+                    "executor": "codex", "task": command[1], "project": watch.project,
+                    "action": "handoff", "request": "/develop " + command[2].strip()}
     if len(body) > 4096 or not (match := ENVELOPE.fullmatch(body)):
         return None
     try:

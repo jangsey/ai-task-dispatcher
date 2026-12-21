@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
 import os
 from contextlib import contextmanager
@@ -13,11 +14,14 @@ import time
 from adapters import AdapterError, CodexExecutor, GitHub, RunResult
 from dispatcher import Config, Executor, Reader, ReceiptWriter, State, issue_url, poll
 import auto_docs
+import worker
 import development
 import listener_process
 
 
 def show(value) -> None:
+    if isinstance(value, dict) and "event" in value:
+        value = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), **value}
     print(json.dumps(value, ensure_ascii=False, indent=2), flush=True)
 
 
@@ -72,6 +76,8 @@ def cycle(
         show({"event": "poll_blocked", "reason": error.code})
         return False
     show({"event": "poll_ok", "new_or_updated": new, "paused": state.paused()})
+    if executor and directory and worker.process(state, reader, config, writer, directory, sources, show):
+        return True
     if docs_executor is not None and auto_docs.run_one(
         state, reader, writer, docs_executor, directory, sources, show
     ):
@@ -156,11 +162,11 @@ def parse_args():
     actions = parser.add_subparsers(dest="command", required=True)
     for name in ("once", "watch", "start-background"):
         run = actions.add_parser(name)
-        run.add_argument("--execute", action="store_true", help="run only locally approved smoke tasks")
+        run.add_argument("--execute", action="store_true", help="run approved tasks and configured Connector development jobs")
         run.add_argument("--run-docs", action="store_true", help="process explicitly authorized documentation tasks")
         run.add_argument("--post-receipts", action="store_true", help="post verified Bot updates")
         if name != "once":
-            run.add_argument("--minutes", type=int, required=name == "start-background")
+            run.add_argument("--minutes", type=int)
         if name == "watch":
             run.add_argument("--startup-token", help=argparse.SUPPRESS)
     for name in ("status", "pause", "resume", "stop"):
@@ -222,7 +228,7 @@ def main() -> int:
         elif args.command == "status":
             show({"running": worker_running(directory), "paused": state.paused(), "stop_requested": state.stop_requested(),
                   "grants": state.grants(), "tasks": state.tasks(), "journal": state.journal(),
-                  **auto_docs.summary(state)})
+                  "deliveries": worker.deliveries(state), **auto_docs.summary(state)})
         elif args.command in {"pause", "resume"}:
             state.pause(args.command == "pause")
             show({"paused": state.paused()})
@@ -266,13 +272,11 @@ def main() -> int:
                 return code
             reader = GitHub(config.pwsh, config.auth_script, config.credential_dir, config.expected_bot)
             executor = CodexExecutor(config.codex, directory / "scratch") if args.execute or args.run_docs else None
-            if args.run_docs:
+            if args.run_docs or args.execute:
                 os.environ["GIT_TERMINAL_PROMPT"] = "0"
                 os.environ["GH_PROMPT_DISABLED"] = "1"
             token = getattr(args, "startup_token", None)
             ready = listener_process.launch_path(directory, token) if token else None
-            if ready and minutes is None:
-                parser.error("background worker requires a duration")
             deadline = time.monotonic() + minutes * 60 if minutes else None
             with worker_lock(directory):
                 if ready and not listener_process.wait_for_ack(ready):
@@ -293,6 +297,7 @@ def main() -> int:
                                docs_executor=executor if args.run_docs else None, directory=directory)
                     if args.command == "once":
                         return 0 if ok else 1
+                    delay = config.interval if ok else min(300, delay * 2)
                     for _ in range(delay):
                         if state.stop_requested():
                             show({"event": "stopped"})
@@ -300,7 +305,6 @@ def main() -> int:
                         if deadline is not None and time.monotonic() >= deadline:
                             break
                         time.sleep(1)
-                    delay = config.interval if ok else min(300, delay * 2)
         return 0
     except KeyboardInterrupt:
         show({"event": "stopped"})
