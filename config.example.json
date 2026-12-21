@@ -1,0 +1,24 @@
+{
+  "github_app": {
+    "pwsh": "pwsh",
+    "credential_dir": "credentials",
+    "expected_bot": "example-dispatch[bot]"
+  },
+  "codex": "codex",
+  "interval_seconds": 30,
+  "watches": [
+    {
+      "repo": "owner/workspace",
+      "issue": 9,
+      "author_ids": [
+        12345
+      ],
+      "allow_connector": true,
+      "project": "workspace",
+      "root": "D:/projects/workspace",
+      "snapshot": [
+        "AGENTS.md"
+      ]
+    }
+  ]
+}
