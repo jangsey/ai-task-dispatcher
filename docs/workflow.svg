@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 310" width="1120" height="310" role="img" aria-labelledby="title"><title id="title">从 Issue 到草稿 PR</title><rect width="1120" height="310" rx="18" fill="#f3f3fb"/>
+<text x="35" y="40" font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#4e51b4">AI TASK DISPATCHER    /    WINDOWS</text>
+<text x="1084" y="40" font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" font-size="16" text-anchor="end" fill="#4e51b4">v0.4.1     /     DOCS</text>
+<path d="M35 59H1085" fill="none" stroke="#cbcdef" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+<path d="M232 135h114" fill="none" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M338 128l9 7-9 7" fill="none" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+<g transform="translate(155 133)">
+<path d="M-39-32H39V19H-10L-29 34V19H-39Z" fill="white" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<circle cx="-17" cy="-6" r="4" fill="#4e51b4" stroke="none" stroke-width="2"/>
+<circle cx="0" cy="-6" r="4" fill="#4e51b4" stroke="none" stroke-width="2"/>
+<circle cx="17" cy="-6" r="4" fill="#4e51b4" stroke="none" stroke-width="2"/>
+<circle cx="32" cy="21" r="11" fill="#f4b965" stroke="#4e51b4" stroke-width="2"/>
+</g>
+<text x="155" y="227" font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" font-size="25" text-anchor="middle" fill="#152b3c">发布需求</text>
+<text x="155" y="264" font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="500" font-size="19" text-anchor="middle" fill="#445968">Issue 中写明验收条件</text>
+<path d="M502 135h114" fill="none" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M608 128l9 7-9 7" fill="none" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+<g transform="translate(425 133)">
+<path d="M0-42L37-29V-7Q37 26 0 43Q-37 26-37-7V-29Z" fill="white" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<circle cx="0" cy="-2" r="22" fill="#cbcdef" stroke="none" stroke-width="2"/>
+<path d="M-13-1L-4 9L14-11" fill="none" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+</g>
+<text x="425" y="227" font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" font-size="25" text-anchor="middle" fill="#152b3c">检查授权</text>
+<text x="425" y="264" font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="500" font-size="19" text-anchor="middle" fill="#445968">核对版本、路径与次数</text>
+<path d="M772 135h114" fill="none" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M878 128l9 7-9 7" fill="none" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+<g transform="translate(695 133)">
+<path d="M-33-40H12L33-19V40H-33Z" fill="white" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<path d="M12-40V-19H33" fill="#cbcdef" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<path d="M-18-6H17M-18 6H8M-18 18H13" fill="none" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<path d="M33 1Q36 17 50 18Q36 21 33 36Q30 21 16 18Q30 16 33 1Z" fill="#f4b965" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+</g>
+<text x="695" y="227" font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" font-size="25" text-anchor="middle" fill="#152b3c">生成文稿</text>
+<text x="695" y="264" font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="500" font-size="19" text-anchor="middle" fill="#445968">Codex 写入指定文件</text>
+<g transform="translate(965 133)">
+<path d="M-23-26V23M22 22V-8Q22-26 5-26H0M8-34L0-26L8-18" fill="none" stroke="#4e51b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<circle cx="-23" cy="-26" r="8" fill="white" stroke="#4e51b4" stroke-width="4"/>
+<circle cx="-23" cy="26" r="8" fill="white" stroke="#4e51b4" stroke-width="4"/>
+<circle cx="22" cy="26" r="8" fill="white" stroke="#4e51b4" stroke-width="4"/>
+<circle cx="22" cy="26" r="5" fill="#f4b965" stroke="none" stroke-width="2"/>
+</g>
+<text x="965" y="227" font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" font-size="25" text-anchor="middle" fill="#152b3c">审查草稿</text>
+<text x="965" y="264" font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="500" font-size="19" text-anchor="middle" fill="#445968">查看 PR 差异后决定</text>
+</svg>
