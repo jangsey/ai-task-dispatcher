@@ -40,7 +40,7 @@
 准备 Python 3.10+ 与 Git。克隆后，测试无需模型密钥、GitHub 凭据或联网服务。
 
 ```powershell
-git clone https://github.com/sygyzy-wdnmd/ai-task-dispatcher.git
+git clone https://github.com/jangsey/ai-task-dispatcher.git
 cd ai-task-dispatcher
 python -B -m unittest discover -v
 python -B intake.py --help
